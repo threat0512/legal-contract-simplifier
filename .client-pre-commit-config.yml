@@ -1,0 +1,73 @@
+repos:
+  # Basic hygiene checks
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: end-of-file-fixer
+        files: ^client/
+      - id: trailing-whitespace
+        files: ^client/
+      - id: check-merge-conflict
+        files: ^client/
+      - id: check-yaml
+        files: ^client\/.*\.ya?ml$
+      - id: check-json
+        files: ^client\/.*\.json$
+
+  # Prettier: Code formatter for JS/TS/CSS/HTML/JSON/Markdown
+  - repo: https://github.com/pre-commit/mirrors-prettier
+    rev: v4.0.0-alpha.8
+    hooks:
+      - id: prettier
+        files: ^client\/.*\.(js|jsx|ts|tsx|css|scss|html|json|md|yaml|yml)$
+        exclude: ^client\/(node_modules|\.next|dist|build)/
+        args: [--write]
+
+  # ESLint: JavaScript/TypeScript linting (non-blocking for pre-commit)
+  - repo: local
+    hooks:
+      - id: eslint-client
+        name: ESLint (client) - non-blocking
+        entry: bash -c 'cd client && npx eslint --fix || true'
+        language: system
+        files: ^client\/.*\.(js|jsx|ts|tsx)$
+        exclude: ^client\/(node_modules|\.next|dist|build|tests)/
+        pass_filenames: true
+        require_serial: false
+
+  # TypeScript type checking
+  - repo: local
+    hooks:
+      - id: typescript-check
+        name: TypeScript type check
+        entry: bash -c 'cd client && npm run type-check'
+        language: system
+        files: ^client\/.*\.(ts|tsx)$
+        exclude: ^client\/(node_modules|\.next|dist|build)/
+        pass_filenames: false
+        require_serial: true
+
+  # Jest: Fast unit tests only (skip integration tests for speed)
+  - repo: local
+    hooks:
+      - id: jest-fast
+        name: Jest (fast/unit tests)
+        entry: bash -c 'cd client && npm test -- --testPathPattern="unit" --passWithNoTests --watchAll=false'
+        language: system
+        files: ^client\/.*\.(js|jsx|ts|tsx)$
+        exclude: ^client\/(node_modules|\.next|dist|build)/
+        pass_filenames: false
+        require_serial: true
+
+  # Next.js build check (optional - can be slow)
+  - repo: local
+    hooks:
+      - id: nextjs-build-check
+        name: Next.js build check
+        entry: bash -c 'cd client && npm run build'
+        language: system
+        files: ^client\/.*\.(js|jsx|ts|tsx|css|scss)$
+        exclude: ^client\/(node_modules|\.next|dist|build)/
+        pass_filenames: false
+        require_serial: true
+        stages: [manual]  # Only run when explicitly requested

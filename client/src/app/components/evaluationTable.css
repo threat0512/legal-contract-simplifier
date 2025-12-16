@@ -1,0 +1,383 @@
+/* Container */
+.results-table-container {
+  margin: 2rem auto 0;
+  width: 90%;
+  max-width: 90rem;
+  background-color: #fff;
+  border-radius: 1rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  padding: 0.5rem;
+  border: 1px solid #f2f2f2;
+  font-family: "Inter", sans-serif;
+  position: relative;
+}
+
+/* Table */
+.results-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 0.75rem;
+  font-size: 0.9rem;
+  table-layout: fixed;
+}
+
+.results-table thead {
+  color: #6b7280;
+  font-weight: 600;
+}
+
+.results-table th,
+.results-table td {
+  padding: 0.75rem 1rem;
+}
+
+.results-table th:nth-child(1),
+.results-table td:nth-child(1) {
+  width: 50%;
+  text-align: left;
+}
+
+.results-table th:nth-child(2),
+.results-table td:nth-child(2) {
+  width: 20%;
+  text-align: center;
+}
+
+.results-table th:nth-child(3),
+.results-table td:nth-child(3),
+.results-table th:nth-child(4),
+.results-table td:nth-child(4),
+.results-table th:nth-child(5),
+.results-table td:nth-child(5) {
+  width: 10%;
+  text-align: center;
+}
+
+.results-table thead th {
+  text-align: center;
+}
+
+.results-table th:first-child {
+  text-align: center;
+}
+
+.results-table td:first-child {
+  text-align: left;
+}
+
+/* Rows */
+.results-row {
+  background-color: #fff;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+  transition: background 0.2s ease;
+}
+
+.results-row:nth-child(even) {
+  background-color: #eeeefb;
+}
+
+.results-row:hover {
+  background-color: #f5f5f5;
+}
+
+/* Column Alignment */
+.col-sentence {
+  text-align: left;
+  color: #111827;
+}
+
+.col-classification,
+.col-model {
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+}
+
+.badge.ambiguous {
+  background-color: #fee2e2;
+  color: #dc2626;
+  border-color: #fecaca;
+}
+
+.badge.non-ambiguous {
+  background-color: #d1fae5;
+  color: #065f46;
+  border-color: #a7f3d0;
+}
+
+.badge.unknown {
+  background-color: #fef3c7;
+  color: #92400e;
+  border-color: #fde68a;
+}
+
+/* Icon Circles */
+
+.icon-true {
+  background-color: #d1fae5;
+  color: #065f46;
+  border-color: #a7f3d0;
+}
+
+.icon-false {
+  background-color: #fee2e2;
+  color: #dc2626;
+  border-color: #fecaca;
+}
+
+/* Pagination */
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  color: #4b5563;
+}
+
+.pagination button {
+  background-color: #f3f4f6;
+  color: #374151;
+  padding: 0.4rem 0.8rem;
+  border-radius: 0.5rem;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.pagination button:hover:not(:disabled) {
+  background-color: #e5e7eb;
+}
+
+.pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Download Menu */
+.eval-download-menu {
+  position: relative;
+  display: inline-block;
+}
+
+.eval-download-icon-btn {
+  all: unset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  background-color: transparent;
+  border-radius: 50%;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.eval-download-icon-btn:hover {
+  background-color: #e6ebf1;
+  color: #111;
+  transform: translateX(-3px);
+}
+
+/* Dropdown */
+.eval-download-dropdown-wrapper {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-4px) scale(0.96);
+  transform-origin: top right;
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease;
+  z-index: 50;
+}
+
+.eval-download-dropdown-wrapper.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.eval-download-dropdown {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;
+  padding: 0.35rem 0;
+  width: 120px;
+
+  box-shadow:
+    0px 4px 14px rgba(0, 0, 0, 0.06),
+    0px 1px 2px rgba(0, 0, 0, 0.04);
+
+  animation: dropdownFade 0.2s ease-out;
+}
+.eval-download-dropdown button {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 0.9rem;
+  font-weight: 500;
+
+  background: none;
+  border: none;
+  color: #374151;
+  cursor: pointer;
+  border-radius: 6px;
+
+  transition:
+    background 0.18s ease,
+    color 0.18s ease,
+    transform 0.1s ease;
+}
+
+.eval-download-dropdown button:hover {
+  background-color: #f1f5f9;
+  color: #111827;
+  transform: translateX(2px);
+}
+
+.streaming-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  background: white;
+  border-radius: 50%;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.8);
+  }
+}
+
+.streaming-row {
+  animation: fadeInRow 0.3s ease-out;
+}
+
+@keyframes fadeInRow {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.waiting-message {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #666;
+  font-size: 1.1rem;
+}
+
+.waiting-message p {
+  animation: fadeInOut 2s ease-in-out infinite;
+}
+
+@keyframes fadeInOut {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse-pending {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* Icon circles */
+.icon-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 1;
+}
+
+/* Pending state */
+.icon-pending {
+  background-color: #e5e7eb;
+  border: 2px solid #9ca3af;
+  color: transparent; /* Hide the emoji */
+  position: relative;
+}
+
+/* Add a CSS-based dot for pending state */
+.icon-pending::before {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background-color: #9ca3af;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Ensure table cells don't overflow */
+.col-model {
+  text-align: center;
+  vertical-align: middle;
+  padding: 0.75rem;
+  position: relative;
+  overflow: visible; /* Changed from hidden to debug */
+}

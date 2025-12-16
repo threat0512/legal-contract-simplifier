@@ -1,0 +1,114 @@
+networks:
+  unambiguity_network:
+    driver: bridge
+services:
+  # backend flask container service
+  server:
+    build:
+      context: ./server
+      dockerfile: ./Dockerfile
+      args:
+        TARGET_ENVIRONMENT: "DEV"
+    env_file:
+      - .env
+    networks:
+      - unambiguity_network
+    ports:
+      - "5001:5001"
+    extra_hosts:
+      - "localhost:host-gateway" # map to nginx instead of directly to minio
+    depends_on:
+      db:
+        condition: service_healthy
+      nginx:
+        condition: service_started
+      ollama:
+        condition: service_healthy
+
+  # frontend react container service
+  client:
+    build:
+      context: ./client
+      dockerfile: ./Dockerfile
+      args:
+        TARGET_ENVIRONMENT: "DEV"
+    #profiles:
+      #- disabled
+    env_file:
+      - .env
+    networks:
+      - unambiguity_network
+    ports:
+      - "3000:3000"
+    depends_on:
+      - server
+      - nginx
+  # Postgres database service
+  db:
+    image: postgres:18
+    networks:
+      - unambiguity_network
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: banana
+      POSTGRES_PASSWORD: banana
+      POSTGRES_DB: banana-db
+    volumes:
+      - pgdata:/var/lib/postgresql/18/main
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U banana -d banana-db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # nginx reverse proxy for MinIO
+  nginx:
+    image: nginx:alpine
+    networks:
+      - unambiguity_network
+    ports:
+      - "9000:9000"  # MinIO API
+      - "9001:9001"  # MinIO Console
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - minio
+    restart: always
+
+  minio:
+    build:
+      context: ./object
+      dockerfile: ./Dockerfile
+    networks:
+      - unambiguity_network
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+      MINIO_SERVER_URL: http://localhost:9000
+      MINIO_DOMAIN: localhost
+    volumes:
+      - minio_data:/data
+    restart: always
+
+  ollama:
+    build: ./ollama
+    networks:
+      - unambiguity_network
+    ports:
+      - "11434:11434"
+    volumes:
+      - ./ollama_data:/root/.ollama
+    environment:
+      OLLAMA_HOST: 0.0.0.0:11434
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:11434/api/tags"]
+      interval: 30s
+      timeout: 5s
+      retries: 12
+      start_period: 120s
+
+volumes:
+  pgdata:
+  minio_data:

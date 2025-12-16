@@ -1,0 +1,13 @@
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+exclude = ["build/", "dist/", ".venv/", ".tox/"]
+
+[tool.ruff.lint]
+# Enable useful rule sets: pycodestyle(E), pyflakes(F), isort-like imports(I),
+# pyupgrade(UP), flake8-bugbear(B)
+select = ["E", "F", "I", "UP", "B"]
+ignore = []
+
+[tool.ruff.lint.isort]
+known-first-party = ["your_package_name"]

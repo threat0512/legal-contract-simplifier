@@ -1,0 +1,171 @@
+/* Evaluation Progress Bar - Matches PromptLab Style */
+.eval-progress-bar {
+  position: sticky;
+  top: 10px;
+  z-index: 50;
+  margin-bottom: 20px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  padding: 12px 20px;
+  max-width: 100%; /* Changed from width: 100% */
+  animation: slideDown 0.3s ease-out;
+  margin: 4rem;
+}
+
+.eval-progress-content {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Model Badge */
+.eval-model-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #eff6ff;
+  color: #3b82f6;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid #dbeafe;
+}
+
+.eval-model-icon {
+  font-size: 1rem;
+}
+
+.eval-model-name {
+  /* Model name styling */
+}
+
+/* Stage Info */
+.eval-stage-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1; /* Takes available space */
+}
+
+.eval-spinner {
+  width: 20px;
+  height: 20px;
+  color: #3b82f6;
+  animation: spin 1s linear infinite;
+  flex-shrink: 0;
+}
+
+.eval-spinner-icon {
+  width: 100%;
+  height: 100%;
+}
+
+.eval-text-group {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.eval-stage-text {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.eval-row-counter {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+/* Progress Bar */
+.eval-progress-track {
+  width: 200px;
+  height: 8px;
+  background-color: #f3f4f6;
+  border-radius: 4px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.eval-progress-fill {
+  height: 100%;
+  background-color: #3b82f6;
+  border-radius: 4px;
+  transition: width 0.3s ease-out;
+  background-image: linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.15) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.15) 50%,
+    rgba(255, 255, 255, 0.15) 75%,
+    transparent 75%,
+    transparent
+  );
+  background-size: 1rem 1rem;
+  animation: progress-stripe 1s linear infinite;
+}
+
+.eval-progress-percentage {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #3b82f6;
+  min-width: 45px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* Animations */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes progress-stripe {
+  from {
+    background-position: 1rem 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .eval-progress-content {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .eval-progress-track {
+    width: 100%;
+    order: 3;
+  }
+
+  .eval-progress-percentage {
+    order: 4;
+    width: 100%;
+    text-align: center;
+  }
+}

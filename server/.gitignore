@@ -1,0 +1,30 @@
+# Python bytecode
+*.pyc
+__pycache__/
+
+# Virtual environments
+.venv/
+env/
+venv/
+
+# Editor/IDE files
+.vscode/
+.idea/
+*.swp
+
+# Log files
+*.log
+
+# Temporary files
+*.tmp
+
+# Database files
+*.sqlite3
+db.sqlite3
+
+# Configuration files
+config.ini
+.env
+
+# models
+models/

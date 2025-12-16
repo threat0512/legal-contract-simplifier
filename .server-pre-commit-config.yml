@@ -1,0 +1,41 @@
+repos:
+  # Basic hygiene checks
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: end-of-file-fixer
+        files: ^server/
+      - id: trailing-whitespace
+        files: ^server/
+      - id: check-merge-conflict
+        files: ^server/
+      - id: check-yaml
+        files: ^server\/.*\.ya?ml$
+
+  # Ruff: linter + formatter
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.6.9  # pin to a specific version
+    hooks:
+      - id: ruff            # Lint; add --fix to auto-fix
+        files: ^server\/.*\.py$        
+        args: [--fix]
+      - id: ruff-format     # Code formatter (black-compatible)
+        files: ^server\/.*\.py$
+
+  # Local fast pytest hook: run only unit tests (skip integration)
+  - repo: local
+    hooks:
+      - id: pytest-fast
+        name: pytest (fast/unit tests)
+        entry: pytest server/tests -q -m "not integration"
+        language: python
+        additional_dependencies:
+          - pytest
+          - pandas
+          - pydantic
+          - Flask
+          - flask-restx
+          - openpyxl
+          - requests
+        pass_filenames: false
+        require_serial: true
